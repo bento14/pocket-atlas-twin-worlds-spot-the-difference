@@ -1,138 +1,173 @@
-/* Pocket Atlas — scene catalogue: names, difficulty ladder, time limits and
-   every designed difference (position, click radius, and the line shown when
-   it is found). Painters live in the scenes-*.js files. */
-(function () {
-  'use strict';
-  function d(x, y, r, label) { return { x: x, y: y, r: r, label: label }; }
+// scenes.js — the Grand Tour catalogue: 8 worlds, 111 differences.
+// Each difference is {x, y, r, label} in the 600x460 panel space; the painter
+// for that world swaps exactly that thing between ORIGINAL and THE TWIN.
+import { paintCoralReef, paintNightMarket } from './scenes-reef-market.js';
+import { paintAlpineVillage, paintLanternHarbor } from './scenes-alpine-harbor.js';
+import { paintDesertCaravan, paintRainforestFalls } from './scenes-desert-rainforest.js';
+import { paintClockworkBakery, paintAuroraGarden } from './scenes-bakery-aurora.js';
 
-  window.PA.SCENES = [
-    {
-      id: 'farm', name: 'Sunrise Farmyard', level: 'Warm-up', time: 180,
-      intro: 'Four differences are already circled for you — 6 still hide in the farmyard. Click either picture!',
-      diffs: [
-        d(92, 82, 42, 'The sun blushed pink!'),
-        d(477, 326, 42, 'The barn door turned teal!'),
-        d(128, 268, 44, 'The apples ripened to gold!'),
-        d(238, 416, 24, 'The cow lost her bell!'),
-        d(339, 212, 54, 'The windmill lost a blade!'),
-        d(296, 462, 26, 'A chick joined the hens!'),
-        d(66, 424, 26, 'That flower turned sky-blue!'),
-        d(472, 446, 32, 'The tractor hub changed colour!'),
-        d(300, 92, 26, 'One bird flew away!'),
-        d(268, 274, 32, 'The scarecrow got a purple hat!')
-      ]
-    },
-    {
-      id: 'bookshop', name: 'Rainy Bookshop Corner', level: 'Tricky', time: 210,
-      intro: 'Rain, books and one very patient cat. Twelve changes hide on this corner.',
-      diffs: [
-        d(320, 294, 48, 'The awning stripes turned teal!'),
-        d(108, 252, 28, 'The street lamp went dark!'),
-        d(322, 406, 30, 'The bicycle basket bloomed purple!'),
-        d(182, 192, 36, 'The window cat slipped away!'),
-        d(320, 108, 32, 'The gable clock jumped backwards!'),
-        d(420, 458, 36, 'A duck claimed the puddle!'),
-        d(560, 373, 32, 'The mailbox turned teal!'),
-        d(380, 185, 38, 'The curtains changed colour!'),
-        d(497, 320, 28, 'The poster star became a moon!'),
-        d(600, 38, 38, 'The chimney smoke thinned out!'),
-        d(432, 382, 28, 'The wreath bow turned gold!'),
-        d(150, 380, 50, 'The umbrella turned sunny yellow!')
-      ]
-    },
-    {
-      id: 'balloon', name: 'Balloon Festival', level: 'Sneaky', time: 225,
-      intro: 'Twelve changes drift over the festival meadow. Watch the sky AND the crowd.',
-      diffs: [
-        d(171, 196, 46, 'One stripe of the big balloon turned gold!'),
-        d(196, 269, 22, 'The basket flag turned sky-blue!'),
-        d(166, 284, 22, 'The pilot swapped her hat!'),
-        d(392, 150, 60, 'A whole balloon vanished into cloud!'),
-        d(300, 84, 32, 'The far balloon changed colours!'),
-        d(462, 124, 40, 'A kite crashed the festival!'),
-        d(330, 452, 46, 'The middle tent turned blue!'),
-        d(133, 390, 28, 'The tent pennant changed colour!'),
-        d(243, 427, 22, 'One bunting flag went midnight-black!'),
-        d(300, 447, 26, 'A festival hat turned red!'),
-        d(338, 472, 22, 'A small fan joined the crowd!'),
-        d(164, 104, 28, 'An extra bird joined the flock!')
-      ]
-    },
-    {
-      id: 'snow', name: 'Snowy Ski Lodge', level: 'Expert', time: 240,
-      intro: 'Twelve changes in the cold. The snowman is not telling.',
-      diffs: [
-        d(556, 74, 40, 'The moon flipped its crescent!'),
-        d(312, 353, 30, 'A lodge window went dark!'),
-        d(494, 396, 26, 'The snowman changed his scarf!'),
-        d(518, 371, 20, 'The snowman grew a longer nose!'),
-        d(146, 472, 42, 'The sled turned teal!'),
-        d(330, 190, 36, 'A ski-lift rider vanished!'),
-        d(424, 178, 36, 'The chimney smoke shrank!'),
-        d(398, 320, 42, 'Three icicles melted away!'),
-        d(320, 304, 24, 'The lodge sign star turned blue!'),
-        d(84, 392, 46, 'The pine ornaments turned ice-blue!'),
-        d(240, 464, 44, 'A fox trotted into the snow!'),
-        d(150, 64, 28, 'A bright star appeared!')
-      ]
-    },
-    {
-      id: 'train', name: 'Vintage Train Station', level: 'Master', time: 255,
-      intro: 'Thirteen changes before the Maplewood express departs. Mind the signal!',
-      diffs: [
-        d(380, 352, 36, 'The first carriage turned blue!'),
-        d(502, 348, 48, 'The second carriage stripe turned pink!'),
-        d(614, 313, 32, 'The signal flipped to green!'),
-        d(495, 140, 34, 'The station clock jumped!'),
-        d(46, 395, 32, 'The suitcase stripe turned gold!'),
-        d(140, 190, 46, 'Two steam puffs drifted off!'),
-        d(185, 268, 28, "The driver's cap turned red!"),
-        d(302, 310, 28, 'A passenger left her seat!'),
-        d(30, 288, 28, 'The platform lamp went dark!'),
-        d(122, 384, 46, 'The driving wheels turned sky-blue!'),
-        d(366, 326, 32, 'The balloon turned teal!'),
-        d(495, 245, 42, 'The station sign lost a letter O!'),
-        d(346, 52, 28, 'One bird flew off!')
-      ]
-    },
-    {
-      id: 'rooftop', name: 'Rooftop Cat Garden', level: 'Grand Master', time: 270,
-      intro: 'Thirteen changes among the cats, laundry and string lights.',
-      diffs: [
-        d(222, 384, 24, 'The hero cat lost her bell!'),
-        d(158, 350, 28, 'Stripes appeared on that tail!'),
-        d(268, 285, 26, 'One string bulb burned out!'),
-        d(375, 273, 26, 'One string bulb turned white!'),
-        d(470, 292, 36, 'The laundry shirt turned green!'),
-        d(560, 290, 30, 'A sock blew away!'),
-        d(195, 428, 48, 'The planter flowers turned blue!'),
-        d(108, 322, 38, 'The sleeping cat turned ginger!'),
-        d(522, 324, 32, 'An extra pigeon landed!'),
-        d(482, 161, 38, 'The water-tower band turned teal!'),
-        d(470, 428, 38, 'The watering can turned red!'),
-        d(72, 226, 38, 'The chimney smoke became a heart!'),
-        d(100, 418, 36, "The gnome's hat turned teal!")
-      ]
-    },
-    {
-      id: 'observatory', name: "Wizard's Observatory", level: 'Grand Finale', time: 300,
-      intro: 'Fourteen changes in the tower. The owl saw everything and says nothing.',
-      diffs: [
-        d(356, 96, 38, 'The moon became a crescent!'),
-        d(338, 168, 28, 'A new star joined the constellation!'),
-        d(420, 275, 42, 'The telescope turned purple and tilted!'),
-        d(196, 63, 30, 'The lantern flame turned teal!'),
-        d(90, 236, 30, 'One spellbook turned white!'),
-        d(128, 168, 30, 'The hourglass vanished!'),
-        d(532, 178, 30, 'A potion turned pink!'),
-        d(600, 258, 30, 'An extra potion appeared!'),
-        d(249, 350, 28, 'The spellbook star turned red!'),
-        d(344, 352, 24, 'A candle went out!'),
-        d(320, 462, 36, 'The rug medallion turned blue!'),
-        d(404, 352, 32, 'The crystal ball glows pink now!'),
-        d(556, 310, 32, 'The owl closed her eyes!'),
-        d(96, 322, 32, 'A star fell off the wizard hat!')
-      ]
-    }
-  ];
-})();
+const d = (x, y, r, label) => ({ x, y, r, label });
+
+export const SCENES = [
+  {
+    id: 'reef', name: 'Coral Reef', tier: 'Warm-up', time: 170, paint: paintCoralReef,
+    blurb: 'Fourteen changes drift over the reef. The turtle is showing off.',
+    diffs: [
+      d(92, 96, 44, 'the jellyfish turned blue'),
+      d(206, 124, 46, 'the turtle grew a heart'),
+      d(438, 104, 48, 'the big fish turned purple'),
+      d(330, 68, 34, 'one little fish swam away'),
+      d(366, 127, 34, 'the submarine flag changed colour'),
+      d(258, 138, 34, 'a bubble became a heart'),
+      d(524, 252, 52, 'the seahorse turned pink'),
+      d(62, 340, 52, 'the coral turned blue'),
+      d(304, 386, 54, 'the treasure chest opened'),
+      d(468, 282, 50, 'the octopus swapped hats'),
+      d(166, 358, 40, 'the crab caught a star'),
+      d(206, 428, 36, 'the starfish turned teal'),
+      d(392, 424, 36, 'a pearl appeared in the shell'),
+      d(552, 360, 42, 'the anchor wears a bow'),
+    ],
+  },
+  {
+    id: 'market', name: 'Night Market', tier: 'Tricky', time: 185, paint: paintNightMarket,
+    blurb: 'Thirteen changes hide between the lanterns. Follow your nose.',
+    diffs: [
+      d(486, 52, 34, 'the star grew golden'),
+      d(300, 142, 40, 'the clock tells a new time'),
+      d(168, 112, 40, 'a lantern turned teal'),
+      d(70, 236, 48, 'the awning changed stripes'),
+      d(110, 277, 52, 'noodles became dumplings'),
+      d(110, 328, 40, 'the cook changed hats'),
+      d(68, 292, 40, 'the steam curled into a heart'),
+      d(304, 206, 42, 'a balloon became a heart'),
+      d(300, 184, 38, 'a paper fan gained a star'),
+      d(462, 354, 44, 'apples became oranges'),
+      d(330, 428, 40, 'the cat gained a patch'),
+      d(148, 400, 42, 'the bicycle grew flowers'),
+      d(512, 140, 40, 'a lantern turned rose'),
+    ],
+  },
+  {
+    id: 'alpine', name: 'Alpine Village', tier: 'Sneaky', time: 195, paint: paintAlpineVillage,
+    blurb: 'Thirteen changes in the snow. The fox dressed for the weather.',
+    diffs: [
+      d(74, 70, 50, 'the sun is blushing'),
+      d(492, 266, 44, 'the gondola turned yellow'),
+      d(134, 246, 48, 'chimney smoke became hearts'),
+      d(306, 240, 38, 'the church clock moved'),
+      d(306, 162, 34, 'the spire gained a star'),
+      d(196, 340, 52, 'the pine baubles turned blue'),
+      d(118, 318, 42, 'the snowman changed hats'),
+      d(118, 356, 42, 'the snowman changed scarves'),
+      d(507, 382, 42, 'the fox put on a bobble hat'),
+      d(330, 380, 38, 'a skater changed hats'),
+      d(545, 423, 40, 'the gift turned purple'),
+      d(408, 118, 38, 'an orange bird arrived'),
+      d(141, 337, 40, 'a cat appeared in the window'),
+    ],
+  },
+  {
+    id: 'harbor', name: 'Lantern Harbor', tier: 'Expert', time: 205, paint: paintLanternHarbor,
+    blurb: 'Fourteen changes bob in the harbour. Mind the lighthouse beam.',
+    diffs: [
+      d(138, 52, 36, 'the star became a heart'),
+      d(392, 118, 46, 'the beam carries a heart'),
+      d(143, 244, 44, 'fish became tea'),
+      d(300, 240, 42, 'a lamp turned pink'),
+      d(178, 330, 56, 'the sail gained red stripes'),
+      d(372, 362, 42, 'a gull landed on the boat'),
+      d(182, 140, 40, 'a gull flew away'),
+      d(240, 292, 40, 'the barrel fish changed colour'),
+      d(486, 420, 40, 'the buoy gained a star'),
+      d(428, 330, 42, 'the fisher caught a fish'),
+      d(206, 330, 40, 'the harbour cat gained a patch'),
+      d(176, 300, 40, 'a lantern turned gold'),
+      d(545, 295, 40, 'a heart glows in the lighthouse'),
+      d(57, 284, 42, 'a cat watches from the window'),
+    ],
+  },
+  {
+    id: 'desert', name: 'Desert Caravan', tier: 'Master', time: 205, paint: paintDesertCaravan,
+    blurb: 'Thirteen changes cross the dunes. The falcon carries post.',
+    diffs: [
+      d(516, 76, 56, 'the sun is blushing'),
+      d(79, 280, 44, 'the coconuts turned candy colours'),
+      d(150, 404, 42, 'a duck took the lily pad'),
+      d(440, 340, 54, 'the tent turned purple'),
+      d(503, 242, 38, 'the tent flag changed colour'),
+      d(486, 417, 52, 'the rug changed colour'),
+      d(570, 356, 40, 'a lantern turned pink'),
+      d(300, 327, 52, 'the camel blanket changed'),
+      d(300, 234, 40, 'the rider changed hats'),
+      d(372, 392, 40, 'a flower grew in the pot'),
+      d(556, 378, 42, 'the cactus flower bloomed pink'),
+      d(253, 128, 44, 'the falcon carries a scroll'),
+      d(90, 295, 50, 'the sign points to water'),
+    ],
+  },
+  {
+    id: 'rainforest', name: 'Rainforest Falls', tier: 'Grand Master', time: 220, paint: paintRainforestFalls,
+    blurb: 'Fourteen changes splash in the falls. The frog is celebrating.',
+    diffs: [
+      d(300, 226, 48, 'a heart floats in the falls'),
+      d(252, 420, 42, 'the pond fish turned pink'),
+      d(172, 168, 52, 'the toucan beak changed colour'),
+      d(548, 228, 40, 'the monkey holds a mango'),
+      d(392, 150, 46, 'the butterfly changed colours'),
+      d(150, 414, 46, 'the frog turned teal'),
+      d(150, 374, 40, 'the frog wears a party hat'),
+      d(66, 338, 42, 'the orchid turned blue'),
+      d(452, 410, 40, 'a star sparkles over the mushroom'),
+      d(62, 430, 42, 'the snail shell turned purple'),
+      d(330, 92, 44, 'the parrot turned red'),
+      d(300, 443, 52, 'the sign says splash'),
+      d(196, 300, 42, 'the small butterfly changed colours'),
+      d(520, 348, 42, 'an orchid turned rose'),
+    ],
+  },
+  {
+    id: 'bakery', name: 'Clockwork Bakery', tier: 'Grand Finale', time: 230, paint: paintClockworkBakery,
+    blurb: 'Fifteen changes tick in the bakery. The mouse dressed up.',
+    diffs: [
+      d(99, 350, 56, 'the oven fire turned blue'),
+      d(99, 246, 52, 'the oven sign changed'),
+      d(300, 104, 64, 'the clock hands moved'),
+      d(300, 206, 40, 'the pendulum became a star'),
+      d(296, 196, 44, 'a loaf baked darker'),
+      d(282, 272, 42, 'the jam turned purple'),
+      d(492, 180, 48, 'a bird replaced the window cat'),
+      d(536, 104, 42, 'the window sun is blushing'),
+      d(260, 344, 52, 'the cake tiers swapped colours'),
+      d(300, 240, 40, 'the cake topper became a heart'),
+      d(430, 320, 44, 'the cupcake frosting changed'),
+      d(150, 302, 40, 'a heart floats over the baker'),
+      d(540, 402, 42, 'the mouse wears a crown'),
+      d(452, 340, 42, 'teapot steam became a heart'),
+      d(84, 118, 40, 'a lantern turned teal'),
+    ],
+  },
+  {
+    id: 'aurora', name: 'Aurora Moon Garden', tier: 'Secret Finale', time: 245, paint: paintAuroraGarden,
+    blurb: 'Fifteen changes glow under the aurora. The owl saw everything.',
+    diffs: [
+      d(300, 80, 64, 'the aurora turned violet'),
+      d(462, 58, 38, 'the star grew golden'),
+      d(202, 120, 42, 'the comet carries a heart'),
+      d(330, 64, 40, 'a constellation star became a heart'),
+      d(230, 232, 56, 'the telescope changed colour and aim'),
+      d(139, 319, 54, 'the observatory became a star lab'),
+      d(442, 374, 42, 'a greenhouse flower turned gold'),
+      d(478, 330, 42, 'the greenhouse lamp became a star'),
+      d(286, 286, 52, 'the owl turned purple'),
+      d(300, 420, 42, 'the path lanterns turned pink'),
+      d(420, 434, 40, 'the pond reflection became a heart'),
+      d(175, 396, 42, 'the fox wears a golden hat'),
+      d(330, 446, 40, 'the cat gained a patch'),
+      d(250, 362, 40, 'the astronomer changed hats'),
+      d(566, 316, 42, 'the garden lamp turned pink'),
+    ],
+  },
+];
+
+export const TOTAL_DIFFS = SCENES.reduce((n, s) => n + s.diffs.length, 0);
