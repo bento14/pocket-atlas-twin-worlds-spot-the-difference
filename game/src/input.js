@@ -1,88 +1,50 @@
-/* Pocket Atlas — input abstraction: raw mouse / wheel / keys become game
-   ACTIONS (mark, move-lens, zoom, hint, pause...) so main.js never reads
-   raw events. The lens is the shared pointer for mouse and keyboard. */
-(function () {
-  'use strict';
+// input.js — mouse / wheel / keyboard translated into game actions.
+// One job: input abstraction. The state machine in main.js never sees raw events.
+import { W, H } from './paint-kit.js';
 
-  function attach(opts) {
-    var lens = opts.lens;              // {panel, x, y, zoom, visible, keyboard}
-    var panels = opts.panels;           // [canvasA, canvasB]
-    var W = window.PA.kit.W, H = window.PA.kit.H;
+export function panelPoint(event, panelEl) {
+  const r = panelEl.getBoundingClientRect();
+  return {
+    x: ((event.clientX - r.left) / r.width) * W,
+    y: ((event.clientY - r.top) / r.height) * H,
+    px: event.clientX,
+    py: event.clientY,
+  };
+}
 
-    function toScene(canvas, ev) {
-      var r = canvas.getBoundingClientRect();
-      return {
-        x: (ev.clientX - r.left) / r.width * W,
-        y: (ev.clientY - r.top) / r.height * H
-      };
-    }
-
-    panels.forEach(function (canvas, idx) {
-      canvas.addEventListener('mousemove', function (ev) {
-        var p = toScene(canvas, ev);
-        lens.panel = idx; lens.x = p.x; lens.y = p.y;
-        lens.visible = true; lens.keyboard = false;
-      });
-      canvas.addEventListener('mouseleave', function () {
-        if (!lens.keyboard) lens.visible = false;
-      });
-      canvas.addEventListener('click', function (ev) {
-        var p = toScene(canvas, ev);
-        lens.panel = idx; lens.x = p.x; lens.y = p.y; lens.visible = true;
-        opts.onAction('mark', { panel: idx, x: p.x, y: p.y });
-      });
-      canvas.addEventListener('wheel', function (ev) {
-        ev.preventDefault();
-        var step = ev.deltaY < 0 ? 0.25 : -0.25;
-        lens.zoom = Math.max(1.3, Math.min(3.4, lens.zoom + step));
-        lens.visible = true;
-        opts.onAction('zoom', { zoom: lens.zoom });
-      }, { passive: false });
-      canvas.addEventListener('touchstart', function (ev) {
-        var t = ev.touches[0];
-        var p = toScene(canvas, t);
-        lens.panel = idx; lens.x = p.x; lens.y = p.y; lens.visible = true;
-        opts.onAction('mark', { panel: idx, x: p.x, y: p.y });
-      }, { passive: true });
+export function attachInput({ panels, onMark, onLens, onZoom, onKey }) {
+  panels.forEach((panelEl, side) => {
+    panelEl.addEventListener('pointermove', (e) => {
+      onLens(side, panelPoint(e, panelEl));
     });
+    panelEl.addEventListener('pointerdown', (e) => {
+      onMark(side, panelPoint(e, panelEl));
+    });
+    panelEl.addEventListener('pointerleave', () => onLens(side, null));
+    panelEl.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      onZoom(e.deltaY < 0 ? 1.18 : 1 / 1.18, side, panelPoint(e, panelEl));
+    }, { passive: false });
+  });
 
-    var KEY_ACTIONS = {
+  window.addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (k === 'Tab') { e.preventDefault(); onKey('switch-panel'); return; }
+    if (k.startsWith('Arrow')) { e.preventDefault(); onKey('lens-' + k.slice(5).toLowerCase()); return; }
+    if (k === 'Enter' || k === ' ') { e.preventDefault(); onKey('mark-lens'); return; }
+    const map = {
       h: 'hint', H: 'hint',
       p: 'pause', P: 'pause',
       r: 'restart', R: 'restart',
       m: 'sound', M: 'sound',
-      Enter: 'mark-keyboard', ' ': 'mark-keyboard',
-      Tab: 'switch-panel'
+      n: 'next', N: 'next',
     };
-    document.addEventListener('keydown', function (ev) {
-      var step = ev.shiftKey ? 26 : 13;
-      var moved = true;
-      if (ev.key === 'ArrowLeft') lens.x -= step;
-      else if (ev.key === 'ArrowRight') lens.x += step;
-      else if (ev.key === 'ArrowUp') lens.y -= step;
-      else if (ev.key === 'ArrowDown') lens.y += step;
-      else moved = false;
-      if (moved) {
-        ev.preventDefault();
-        lens.x = Math.max(0, Math.min(W, lens.x));
-        lens.y = Math.max(0, Math.min(H, lens.y));
-        lens.visible = true; lens.keyboard = true;
-        opts.onAction('move-lens', { x: lens.x, y: lens.y });
-        return;
-      }
-      if (/^[1-7]$/.test(ev.key)) {
-        opts.onAction('scene', { index: Number(ev.key) - 1 });
-        return;
-      }
-      if (ev.key === '+' || ev.key === '=') { lens.zoom = Math.min(3.4, lens.zoom + 0.25); lens.visible = true; return; }
-      if (ev.key === '-' || ev.key === '_') { lens.zoom = Math.max(1.3, lens.zoom - 0.25); lens.visible = true; return; }
-      var action = KEY_ACTIONS[ev.key];
-      if (action) {
-        if (ev.key === 'Tab' || ev.key === ' ') ev.preventDefault();
-        opts.onAction(action, {});
-      }
-    });
-  }
+    if (map[k]) { onKey(map[k]); return; }
+    if (/^[1-8]$/.test(k)) onKey('scene-' + (Number(k) - 1));
+  });
+}
 
-  window.PA.input = { attach: attach };
-})();
+export const clampLens = (p) => ({
+  x: Math.max(0, Math.min(W, p.x)),
+  y: Math.max(0, Math.min(H, p.y)),
+});
