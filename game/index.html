@@ -1,100 +1,107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pocket Atlas — Twin Worlds Spot-the-Difference</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='16' r='8' fill='none' stroke='%23e63946' stroke-width='3'/%3E%3Ccircle cx='23' cy='16' r='8' fill='none' stroke='%232a9d8f' stroke-width='3'/%3E%3C/svg%3E">
+<title>Pocket Atlas — Twin Worlds: Grand Tour</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='36' cy='50' r='28' fill='none' stroke='%23e03131' stroke-width='12'/%3E%3Ccircle cx='66' cy='50' r='28' fill='none' stroke='%230ca678' stroke-width='12'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header id="topbar">
-  <div id="brand">
-    <span id="brand-rings" aria-hidden="true"><i class="ring ring-a"></i><i class="ring ring-b"></i></span>
-    <div>
-      <h1>Pocket Atlas <span>Twin Worlds</span></h1>
-      <p id="tagline">Seven tiny worlds, each painted twice — with sneaky little changes.</p>
-    </div>
-  </div>
-  <div id="campaign-box">
-    <div id="campaign-label">ATLAS TOUR</div>
-    <div id="campaign-count">0 / 85 found</div>
-    <div id="campaign-bar"><div id="campaign-fill"></div></div>
-  </div>
-</header>
-
-<nav id="scene-tabs" aria-label="Scenes"></nav>
-
-<section id="hud" aria-label="Game status">
-  <div class="hud-cell hud-found">
-    <span class="hud-label">FOUND</span>
-    <span id="hud-found">4 / 10</span>
-    <span id="hud-pips" aria-hidden="true"></span>
-  </div>
-  <div class="hud-cell hud-remain">
-    <span class="hud-label">REMAIN</span>
-    <span id="hud-remain">6</span>
-    <span class="hud-sub">still hiding</span>
-  </div>
-  <div class="hud-cell hud-time">
-    <span class="hud-label">TIME</span>
-    <span id="hud-time">3:00</span>
-    <span id="time-track"><span id="time-fill"></span></span>
-  </div>
-  <div class="hud-cell"><span class="hud-label">SCORE</span><span id="hud-score">0</span><span class="hud-sub">points</span></div>
-  <div class="hud-cell"><span class="hud-label">COMBO</span><span id="hud-combo">×1</span><span class="hud-sub">streak bonus</span></div>
-  <div class="hud-cell"><span class="hud-label">MISSES</span><span id="hud-misses">0</span><span class="hud-sub">−5s each</span></div>
-  <div id="hud-buttons">
-    <button id="btn-hint" type="button" title="Hint (H) — costs 50 points">◎ Hint</button>
-    <button id="btn-pause" type="button" title="Pause (P)">❚❚ Pause</button>
-    <button id="btn-restart" type="button" title="Restart scene (R)">↻ Restart</button>
-    <button id="btn-sound" type="button" title="Sound on/off (M)">♪ Sound</button>
-  </div>
-</section>
-
-<main id="stage">
-  <figure class="panel">
-    <figcaption><span class="panel-tag tag-a">ORIGINAL</span><span class="panel-name" id="name-a">Sunrise Farmyard</span></figcaption>
-    <div class="canvas-wrap">
-      <canvas id="cv-a" width="640" height="500"></canvas>
-    </div>
-  </figure>
-  <div id="vs-badge" aria-hidden="true">vs</div>
-  <figure class="panel">
-    <figcaption><span class="panel-tag tag-b">THE TWIN</span><span class="panel-name" id="name-b">Sunrise Farmyard</span></figcaption>
-    <div class="canvas-wrap">
-      <canvas id="cv-b" width="640" height="500"></canvas>
-    </div>
-  </figure>
-
-  <div id="overlay" hidden>
-    <div id="overlay-card">
-      <div id="overlay-stars" aria-hidden="true">★★★</div>
-      <h2 id="overlay-title">World complete!</h2>
-      <p id="overlay-body">Every difference found.</p>
-      <div id="overlay-stats"></div>
-      <div id="overlay-buttons">
-        <button id="btn-next" type="button">Next world →</button>
-        <button id="btn-again" type="button">Play again</button>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-rings" aria-hidden="true"><i></i><i></i></span>
+      <div>
+        <h1>Pocket Atlas <em>Twin Worlds</em> <span id="tour-badge">GRAND TOUR</span></h1>
+        <p>Eight tiny painted worlds, each shown twice — with sneaky little changes hidden between them.</p>
       </div>
     </div>
-  </div>
-  <div id="pause-veil" hidden><span>❚❚ Paused — press P to keep hunting</span></div>
+    <div id="tour-box">
+      <span id="tour-label">GRAND TOUR</span>
+      <strong id="tour-count">0 / 111 found</strong>
+      <div id="tour-bar"><i id="tour-fill"></i></div>
+    </div>
+  </header>
+
+  <nav id="scene-tabs" aria-label="Worlds"></nav>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card" id="hud-found">
+      <span class="hud-label">FOUND</span>
+      <strong><span id="found-count">0 / 14</span></strong>
+      <div id="found-pips"></div>
+    </div>
+    <div class="hud-card alert" id="hud-remain">
+      <span class="hud-label">REMAIN</span>
+      <strong id="remain-count">14</strong>
+      <span class="hud-sub">still hiding</span>
+    </div>
+    <div class="hud-card" id="hud-time">
+      <span class="hud-label">TIME</span>
+      <strong id="time-count">2:50</strong>
+      <div id="time-bar"><i id="time-fill"></i></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">SCORE</span>
+      <strong id="score-count">0</strong>
+      <span class="hud-sub">points</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">COMBO</span>
+      <strong id="combo-count">×1</strong>
+      <span class="hud-sub">streak bonus</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">MISSES</span>
+      <strong id="miss-count">0</strong>
+      <span class="hud-sub">−5s each</span>
+    </div>
+    <div id="hud-buttons">
+      <button id="btn-hint" type="button">◎ Hint <kbd>H</kbd></button>
+      <button id="btn-pause" type="button">❚❚ Pause <kbd>P</kbd></button>
+      <button id="btn-restart" type="button">↻ Restart <kbd>R</kbd></button>
+      <button id="btn-sound" type="button">♪ Sound <kbd>M</kbd></button>
+    </div>
+  </section>
+
+  <section id="panels">
+    <figure class="panel-wrap">
+      <figcaption><span class="tag tag-original">ORIGINAL</span> <span class="panel-name" id="name-left">Coral Reef</span></figcaption>
+      <div class="panel" id="panel-left">
+        <canvas id="canvas-left" width="600" height="460"></canvas>
+        <canvas class="overlay" id="overlay-left" width="600" height="460"></canvas>
+      </div>
+    </figure>
+    <div id="vs-badge" aria-hidden="true">VS</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="tag tag-twin">THE TWIN</span> <span class="panel-name" id="name-right">Coral Reef</span></figcaption>
+      <div class="panel" id="panel-right">
+        <canvas id="canvas-right" width="600" height="460"></canvas>
+        <canvas class="overlay" id="overlay-right" width="600" height="460"></canvas>
+      </div>
+    </figure>
+    <div id="lens" hidden><canvas id="lens-canvas" width="168" height="168"></canvas></div>
+    <div id="end-overlay" hidden>
+      <div id="end-card">
+        <h2 id="end-title">World complete!</h2>
+        <div id="end-stars">★★★</div>
+        <p id="end-detail"></p>
+        <div id="end-buttons">
+          <button id="btn-again" type="button">↻ Play again</button>
+          <button id="btn-next" type="button">Next world →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p id="message" role="status">Click a difference on either picture — found ones get numbered rings on both.</p>
+  <div id="checklist" aria-label="Differences found so far"></div>
+  <footer id="help">
+    Mouse: click a difference · Wheel: zoom lens · Keys: ←↑↓→ move lens, Enter mark, Tab switch panel,
+    H hint, P pause, R restart, M sound, 1–8 worlds
+  </footer>
 </main>
-
-<footer id="message-bar">
-  <p id="message">Four differences are already circled for you — 6 still hide in the farmyard. Click either picture!</p>
-  <p id="keys">Mouse: click a difference · Wheel: zoom lens · Keys: ←↑↓→ move lens, Enter mark, H hint, P pause, R restart, M sound, 1–7 worlds</p>
-</footer>
-
-<script src="src/paint-kit.js"></script>
-<script src="src/scenes-farm-bookshop.js"></script>
-<script src="src/scenes-balloon-snow.js"></script>
-<script src="src/scenes-train-rooftop.js"></script>
-<script src="src/scenes-observatory.js"></script>
-<script src="src/scenes.js"></script>
-<script src="src/sound.js"></script>
-<script src="src/input.js"></script>
-<script src="src/main.js"></script>
+<script type="module" src="src/main.js"></script>
 </body>
 </html>
